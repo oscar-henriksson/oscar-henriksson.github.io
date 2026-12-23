@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oscar Henriksson</title>
-<meta name="claude:search" content="Personal academic website of theoretical physicist Oscar Henriksson, in English and Swedish. Covers research, publications, teaching and supervision, popular science, CV and contact. The blue opening screen simulates bubbles of a new phase nucleating, growing and colliding; click to add a bubble. A portrait photo sits in the largest bubble. Also: homepage, researcher profile, portfolio.">
+<meta name="claude:search" content="Personal academic website of theoretical physicist Oscar Henriksson, in English, Swedish and French. Covers research, publications, teaching and supervision, popular science, CV and contact. The blue opening screen simulates bubbles of a new phase nucleating, growing and colliding; click to add a bubble. A portrait photo sits in the largest bubble. Also: homepage, researcher profile, portfolio.">
 <meta name="description" content="Oscar Henriksson, theoretical physicist at Åbo Akademi University. Gravity, quantum field theory, strongly interacting matter and phase transitions.">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--new);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
-html[data-l=en] body [lang=sv],html[data-l=sv] body [lang=en]{display:none}
+html[data-l=en] body :is([lang=sv],[lang=fr]),html[data-l=sv] body :is([lang=en],[lang=fr]),html[data-l=fr] body :is([lang=en],[lang=sv]){display:none}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 section{padding-block:clamp(48px,7vw,96px)}
 h1,h2,h3,p{margin:0;text-wrap:pretty}
@@ -33,21 +33,26 @@ header{position:sticky;top:0;z-index:5;background:var(--old);color:#fff}
 header .in{display:flex;align-items:center;gap:16px;min-height:60px}
 nav{display:flex;gap:22px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;text-decoration:underline}
-@media(max-width:800px){nav{padding-right:32px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}
+#menu{display:none}
+/* small screens: the links fold into a menu button */
+@media(max-width:860px){#menu{display:flex;align-items:center;gap:10px;margin-right:auto;min-height:44px;padding:0 16px;font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #fff8;cursor:pointer}
+nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;overflow:visible;padding:6px max(5vw,16px) 14px;background:var(--new);color:var(--ink);box-shadow:0 14px 24px #0004}
+nav.open{display:flex}nav a{font-size:20px;padding-block:12px}nav a+a{border-top:1px solid var(--rule)}nav a:hover{color:var(--ink)}header nav :focus-visible{outline-color:var(--hit)}}
 .lang{display:flex;flex:none}
 .lang button{font:inherit;color:#fff;background:none;border:1px solid #fff8;min-width:44px;height:44px;cursor:pointer}
 .lang button+button{border-left:0}.lang button[aria-pressed=true]{background:#fff;color:#1b34c4;font-weight:600}
 </style>
 <header><div class="in">
-<nav aria-label="Main">
-<a href="#research"><span lang="en">Research</span><span lang="sv">Forskning</span></a>
-<a href="#publications"><span lang="en">Publications</span><span lang="sv">Publikationer</span></a>
-<a href="#teaching"><span lang="en">Teaching</span><span lang="sv">Undervisning</span></a>
-<a href="#popular"><span lang="en">Popular science</span><span lang="sv">Populärvetenskap</span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="14" aria-hidden="true"><path d="M0 1H18M0 7H18M0 13H18" stroke="currentColor" stroke-width="2"/></svg><span lang="en">Menu</span><span lang="sv">Meny</span><span lang="fr">Menu</span></button>
+<nav id="nav" aria-label="Main">
+<a href="#research"><span lang="en">Research</span><span lang="sv">Forskning</span><span lang="fr">Recherche</span></a>
+<a href="#publications"><span lang="en">Publications</span><span lang="sv">Publikationer</span><span lang="fr">Publications</span></a>
+<a href="#teaching"><span lang="en">Teaching</span><span lang="sv">Undervisning</span><span lang="fr">Enseignement</span></a>
+<a href="#popular"><span lang="en">Popular science</span><span lang="sv">Populärvetenskap</span><span lang="fr">Vulgarisation</span></a>
 <a href="#cv">CV</a>
-<a href="#contact"><span lang="en">Contact</span><span lang="sv">Kontakt</span></a>
+<a href="#contact"><span lang="en">Contact</span><span lang="sv">Kontakt</span><span lang="fr">Contact</span></a>
 </nav>
-<div class="lang"><button id="b-en" aria-pressed="true" aria-label="English">EN</button><button id="b-sv" aria-pressed="false" aria-label="Svenska">SV</button></div>
+<div class="lang"><button id="b-en" aria-pressed="true" aria-label="English">EN</button><button id="b-sv" aria-pressed="false" aria-label="Svenska">SV</button><button id="b-fr" aria-pressed="false" aria-label="Français">FR</button></div>
 </div></header>
 
 <style>
@@ -78,11 +83,11 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 <div class="layer" id="la"><div class="in">
 <img class="pic" src="oscar.jpg" alt="Oscar Henriksson">
 <h1>Oscar Henriksson</h1>
-<p class="role"><span lang="en">Theoretical physicist. University Lecturer and Docent at Åbo Akademi University, Visiting Researcher at the Helsinki Institute of Physics.</span><span lang="sv">Teoretisk fysiker. Universitetslektor och docent vid Åbo Akademi, gästforskare vid Forskningsinstitutet för fysik (HIP) i Helsingfors.</span></p>
-<p class="lead"><span lang="en">I work on gravity, quantum field theory and strongly interacting matter. Recurring themes are exotic phases of matter and phase transitions, including how bubbles of a new phase form and grow, from dense quantum matter to the early universe.</span><span lang="sv">Jag forskar i gravitation, kvantfältteori och starkt växelverkande materia. Återkommande teman är exotiska materiefaser och fasövergångar, bland annat hur bubblor av en ny fas bildas och växer, från tät kvantmateria till det tidiga universum.</span></p>
-<div class="go"><a class="btn f" href="#publications"><span lang="en">Publications</span><span lang="sv">Publikationer</span></a><a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="sv">Ta kontakt</span></a></div>
-<div class="cap"><p><span lang="en">Bubbles in a first-order phase transition. Click in the blue to add one.</span><span lang="sv">Bubblor i en första ordningens fasövergång. Klicka i det blå för att lägga till en.</span></p>
-<button data-a="add"><span lang="en">Add a bubble</span><span lang="sv">Lägg till en bubbla</span></button><button data-a="reset"><span lang="en">Start over</span><span lang="sv">Börja om</span></button></div>
+<p class="role"><span lang="en">Theoretical physicist. University Lecturer and Docent at Åbo Akademi University, Visiting Researcher at the Helsinki Institute of Physics.</span><span lang="sv">Teoretisk fysiker. Universitetslektor och docent vid Åbo Akademi, gästforskare vid Forskningsinstitutet för fysik (HIP) i Helsingfors.</span><span lang="fr">Physicien théoricien. Maître de conférences (University Lecturer) à l’université Åbo Akademi, chercheur invité à l’Institut de physique d’Helsinki (HIP).</span></p>
+<p class="lead"><span lang="en">I work on gravity, quantum field theory and strongly interacting matter. Recurring themes are exotic phases of matter and phase transitions, including how bubbles of a new phase form and grow, from dense quantum matter to the early universe.</span><span lang="sv">Jag forskar i gravitation, kvantfältteori och starkt växelverkande materia. Återkommande teman är exotiska materiefaser och fasövergångar, bland annat hur bubblor av en ny fas bildas och växer, från tät kvantmateria till det tidiga universum.</span><span lang="fr">Mes recherches portent sur la gravitation, la théorie quantique des champs et la matière en interaction forte. Parmi mes thèmes récurrents figurent les phases exotiques de la matière et les transitions de phase, notamment la formation et la croissance de bulles d’une nouvelle phase, de la matière quantique dense à l’univers primordial.</span></p>
+<div class="go"><a class="btn f" href="#publications"><span lang="en">Publications</span><span lang="sv">Publikationer</span><span lang="fr">Publications</span></a><a class="btn" href="#contact"><span lang="en">Get in touch</span><span lang="sv">Ta kontakt</span><span lang="fr">Me contacter</span></a></div>
+<div class="cap"><p><span lang="en">Bubbles in a first-order phase transition. Click in the blue to add one.</span><span lang="sv">Bubblor i en första ordningens fasövergång. Klicka i det blå för att lägga till en.</span><span lang="fr">Bulles dans une transition de phase du premier ordre. Cliquez dans le bleu pour en ajouter une.</span></p>
+<button data-a="add"><span lang="en">Add a bubble</span><span lang="sv">Lägg till en bubbla</span><span lang="fr">Ajouter une bulle</span></button><button data-a="reset"><span lang="en">Start over</span><span lang="sv">Börja om</span><span lang="fr">Recommencer</span></button></div>
 </div></div>
 </section>
 
@@ -92,14 +97,14 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 @media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="research"><div class="in">
-<h2><span lang="en">Gravity, quantum fields and extreme matter</span><span lang="sv">Gravitation, kvantfält och extrem materia</span></h2>
+<h2><span lang="en">Gravity, quantum fields and extreme matter</span><span lang="sv">Gravitation, kvantfält och extrem materia</span><span lang="fr">Gravitation, champs quantiques et matière extrême</span></h2>
 <div class="three">
-<div><h3><span lang="en">Gravity and holographic duality</span><span lang="sv">Gravitation och holografisk dualitet</span></h3>
-<p><span lang="en">Some quantum systems have an equivalent description as gravity in one more dimension. I study this duality, the black holes and other gravitational solutions that are relevant for it, and its roots in string theory.</span><span lang="sv">Vissa kvantsystem kan på ett likvärdigt sätt beskrivas som gravitation i ytterligare en dimension. Jag studerar den dualiteten, de svarta hål och andra gravitationslösningar som är relevanta för den, och dess rötter i strängteorin.</span></p></div>
-<div><h3><span lang="en">Strongly interacting matter</span><span lang="sv">Starkt växelverkande materia</span></h3>
-<p><span lang="en">When particles interact too strongly for the usual approximations, the dual gravity picture still allows calculations. I use it to explore, for example, exotic phases, phase transitions and out-of-equilibrium dynamics.</span><span lang="sv">När partiklar växelverkar för starkt för de vanliga approximationerna går det ändå att räkna i den duala gravitationsbilden. Jag använder den för att utforska till exempel exotiska faser, fasövergångar och dynamik utanför jämvikt.</span></p></div>
-<div><h3><span lang="en">Phase transitions and the early universe</span><span lang="sv">Fasövergångar och det tidiga universum</span></h3>
-<p><span lang="en">The hot early universe may have changed phase through bubbles that nucleated, expanded and collided, leaving gravitational waves behind. I am interested in how such transitions unfold and what signal future detectors like LISA could see.</span><span lang="sv">Det heta tidiga universum kan ha bytt fas genom bubblor som bildades, växte och krockade, och gav upphov till gravitationsvågor. Jag är intresserad av hur sådana övergångar går till och vilken signal framtida detektorer som LISA skulle kunna se.</span></p></div>
+<div><h3><span lang="en">Gravity and holographic duality</span><span lang="sv">Gravitation och holografisk dualitet</span><span lang="fr">Gravitation et dualité holographique</span></h3>
+<p><span lang="en">Some quantum systems have an equivalent description as gravity in one more dimension. I study this duality, the black holes and other gravitational solutions that are relevant for it, and its roots in string theory.</span><span lang="sv">Vissa kvantsystem kan på ett likvärdigt sätt beskrivas som gravitation i ytterligare en dimension. Jag studerar den dualiteten, de svarta hål och andra gravitationslösningar som är relevanta för den, och dess rötter i strängteorin.</span><span lang="fr">Certains systèmes quantiques admettent une description équivalente en termes de gravitation, avec une dimension de plus. J’étudie cette dualité, les trous noirs et autres solutions gravitationnelles qui lui sont associés, ainsi que ses racines dans la théorie des cordes.</span></p></div>
+<div><h3><span lang="en">Strongly interacting matter</span><span lang="sv">Starkt växelverkande materia</span><span lang="fr">Matière en interaction forte</span></h3>
+<p><span lang="en">When particles interact too strongly for the usual approximations, the dual gravity picture still allows calculations. I use it to explore, for example, exotic phases, phase transitions and out-of-equilibrium dynamics.</span><span lang="sv">När partiklar växelverkar för starkt för de vanliga approximationerna går det ändå att räkna i den duala gravitationsbilden. Jag använder den för att utforska till exempel exotiska faser, fasövergångar och dynamik utanför jämvikt.</span><span lang="fr">Lorsque les particules interagissent trop fortement pour les approximations habituelles, la description gravitationnelle duale permet malgré tout de faire des calculs. Je l’utilise pour explorer, par exemple, des phases exotiques, des transitions de phase et la dynamique hors équilibre.</span></p></div>
+<div><h3><span lang="en">Phase transitions and the early universe</span><span lang="sv">Fasövergångar och det tidiga universum</span><span lang="fr">Transitions de phase et univers primordial</span></h3>
+<p><span lang="en">The hot early universe may have changed phase through bubbles that nucleated, expanded and collided, leaving gravitational waves behind. I am interested in how such transitions unfold and what signal future detectors like LISA could see.</span><span lang="sv">Det heta tidiga universum kan ha bytt fas genom bubblor som bildades, växte och krockade, och gav upphov till gravitationsvågor. Jag är intresserad av hur sådana övergångar går till och vilken signal framtida detektorer som LISA skulle kunna se.</span><span lang="fr">L’univers primordial, très chaud, a peut-être changé de phase par l’intermédiaire de bulles qui se sont formées, ont grandi et sont entrées en collision, en produisant des ondes gravitationnelles. Je m’intéresse au déroulement de ces transitions et au signal que de futurs détecteurs comme LISA pourraient observer.</span></p></div>
 </div>
 </div></section>
 
@@ -114,9 +119,9 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 @media(max-width:760px){.list li{grid-template-columns:52px minmax(0,1fr)}.list li>.j{grid-column:2}}
 </style>
 <section id="publications"><div class="in">
-<h2><span lang="en">Latest publications</span><span lang="sv">Senaste publikationer</span></h2>
+<h2><span lang="en">Latest publications</span><span lang="sv">Senaste publikationer</span><span lang="fr">Dernières publications</span></h2>
 <ol class="list" id="list"></ol>
-<p class="all"><span lang="en">All papers:</span><span lang="sv">Alla artiklar:</span> <a href="https://inspirehep.net/authors/1327437">INSPIRE</a> <a href="https://arxiv.org/search/?searchtype=author&amp;query=Henriksson%2C+Oscar">arXiv</a> <a href="https://orcid.org/0000-0001-6957-7447">ORCID</a></p>
+<p class="all"><span lang="en">All papers:</span><span lang="sv">Alla artiklar:</span><span lang="fr">Tous les articles&nbsp;:</span> <a href="https://inspirehep.net/authors/1327437">INSPIRE</a> <a href="https://arxiv.org/search/?searchtype=author&amp;query=Henriksson%2C+Oscar">arXiv</a> <a href="https://orcid.org/0000-0001-6957-7447">ORCID</a></p>
 </div></section>
 
 <style>
@@ -128,24 +133,25 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="teaching"><div class="in">
-<h2><span lang="en">Teaching and supervision</span><span lang="sv">Undervisning och handledning</span></h2>
+<h2><span lang="en">Teaching and supervision</span><span lang="sv">Undervisning och handledning</span><span lang="fr">Enseignement</span></h2>
 <div class="two">
-<div><h3><span lang="en">Write your thesis with me</span><span lang="sv">Skriv ditt arbete hos mig</span></h3>
+<div><h3><span lang="en">Write your thesis with me</span><span lang="sv">Skriv ditt arbete hos mig</span><span lang="fr">Mémoires et thèses</span></h3>
 <p lang="en">I supervise bachelor's, master's and doctoral work in theoretical physics.</p>
 <p lang="sv">Jag handleder kandidat-, magister- och doktorsarbeten i teoretisk fysik.</p>
+<p lang="fr">Les informations sur les mémoires et les thèses se trouvent dans la <a href="#teaching" data-go="en">version anglaise</a> du site.</p>
 <p lang="en">If you are looking for a thesis topic, <a href="#contact">write to me</a> with a few lines about your background and what you would like to understand better.</p>
 <p lang="sv">Söker du ett ämne för ditt examensarbete? <a href="#contact">Skriv till mig</a> och berätta kort om din bakgrund och vad du vill förstå bättre.</p>
 <p lang="en">I have no funding for doctoral or postdoc positions at the moment. If you have your own funding, or plan to apply for a grant or fellowship, you are welcome to get in touch.</p>
 <p lang="sv">Just nu har jag ingen finansiering för doktorand- eller postdoktjänster. Om du har egen finansiering, eller tänker söka bidrag eller stipendium, får du gärna höra av dig.</p>
 </div>
-<div><h3><span lang="en">Courses</span><span lang="sv">Kurser</span></h3>
+<div><h3><span lang="en">Courses</span><span lang="sv">Kurser</span><span lang="fr">Cours</span></h3>
 <ul class="rows">
-<li><span><span lang="en">Mathematical Methods in Physics</span><span lang="sv">Matematiska metoder i fysik</span></span><span>2026</span></li>
-<li><span><span lang="en">High-Energy Physics</span><span lang="sv">Högenergifysik</span></span><span>2026</span></li>
-<li><span><span lang="en">Relativity and Gravitation</span><span lang="sv">Relativitet och gravitation</span></span><span>2026</span></li>
-<li><span><span lang="en">Quantum Mechanics II</span><span lang="sv">Kvantmekanik II</span></span><span>2025</span></li>
-<li><span><span lang="en">Modern Physics</span><span lang="sv">Modern fysik</span></span><span>2024–2026</span></li>
-<li><span><span lang="en">Introduction to Relativity Theory, University of Helsinki</span><span lang="sv">Introduktion till relativitetsteori, Helsingfors universitet</span></span><span>2019–2022</span></li>
+<li><span><span lang="en">Mathematical Methods in Physics</span><span lang="sv">Matematiska metoder i fysik</span><span lang="fr">Méthodes mathématiques pour la physique</span></span><span>2026</span></li>
+<li><span><span lang="en">High-Energy Physics</span><span lang="sv">Högenergifysik</span><span lang="fr">Physique des hautes énergies</span></span><span>2026</span></li>
+<li><span><span lang="en">Relativity and Gravitation</span><span lang="sv">Relativitet och gravitation</span><span lang="fr">Relativité et gravitation</span></span><span>2026</span></li>
+<li><span><span lang="en">Quantum Mechanics II</span><span lang="sv">Kvantmekanik II</span><span lang="fr">Mécanique quantique II</span></span><span>2025</span></li>
+<li><span><span lang="en">Modern Physics</span><span lang="sv">Modern fysik</span><span lang="fr">Physique moderne</span></span><span>2024–2026</span></li>
+<li><span><span lang="en">Introduction to Relativity Theory, University of Helsinki</span><span lang="sv">Introduktion till relativitetsteori, Helsingfors universitet</span><span lang="fr">Introduction à la théorie de la relativité, université d’Helsinki</span></span><span>2019–2022</span></li>
 </ul></div>
 </div></div></section>
 
@@ -166,15 +172,16 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 <h2 class="t" lang="sv-FI">Bubblor</h2>
 <p lang="en">My popular science book, in Swedish. It follows phase transitions from the saucepan and the champagne glass to the birth of the universe, and shows that much the same physics is at work in all of them.</p>
 <p lang="sv">Min populärvetenskapliga bok följer fasövergångar från kastrullen och champagneglaset till universums födelse, och visar att det i grunden är samma fysik överallt.</p>
-<p class="d"><span lang="en">Published 2026 by the Society of Swedish Literature in Finland (SLS) in the series Värt att veta. 60 pages.</span><span lang="sv">Utgiven 2026 av Svenska litteratursällskapet i Finland (SLS) i serien Värt att veta. 60 sidor.</span></p>
-<div class="go"><a class="btn f" href="https://www.sls.fi/publications/bubblor/"><span lang="en">Read it free or buy it</span><span lang="sv">Läs gratis eller köp</span></a></div>
+<p lang="fr">Mon livre de vulgarisation, en suédois. Il suit les transitions de phase, de la casserole et de la flûte à champagne jusqu’à la naissance de l’univers, et montre que c’est en grande partie la même physique qui est à l’œuvre partout.</p>
+<p class="d"><span lang="en">Published 2026 by the Society of Swedish Literature in Finland (SLS) in the series Värt att veta. 60 pages.</span><span lang="sv">Utgiven 2026 av Svenska litteratursällskapet i Finland (SLS) i serien Värt att veta. 60 sidor.</span><span lang="fr">Publié en 2026 par la Société de littérature suédoise en Finlande (SLS) dans la collection Värt att veta. 60 pages.</span></p>
+<div class="go"><a class="btn f" href="https://www.sls.fi/publications/bubblor/"><span lang="en">Read it free or buy it</span><span lang="sv">Läs gratis eller köp</span><span lang="fr">Le lire gratuitement ou l’acheter</span></a></div>
 </div>
 <div class="art"><img src="bubblor.jpg" width="760" height="1106" alt="Bubblor, Oscar Henriksson, Värt att veta"><svg viewBox="86 0 158 416" aria-hidden="true" id="glass"></svg></div></div>
-<h3><span lang="en">Other popular science</span><span lang="sv">Annan populärvetenskap</span></h3>
+<h3><span lang="en">Other popular science</span><span lang="sv">Annan populärvetenskap</span><span lang="fr">Autres contenus de vulgarisation</span></h3>
 <ul class="press">
 <li><a href="https://www.abo.fi/nyheter/fraga-forskaren-vad-har-kokande-vatten-med-big-bang-att-gora/">Vad har kokande vatten med Big Bang att göra?</a><span class="s">Fråga forskaren, Åbo Akademi, 2026</span></li>
 <li><a href="https://www.abo.fi/wp-content/uploads/2025/03/mfaa_1-25.pdf">Hur tar allt slut?</a><span class="s">Meddelanden från Åbo Akademi, 2025</span></li>
-<li><a href="https://www.youtube.com/live/5CEP4Ax7kzo">Let’s talk about holography!</a><span class="s"><span lang="en">Cup of Cosmology podcast, 2022</span><span lang="sv">Podden Cup of Cosmology, 2022 (på engelska)</span></span></li>
+<li><a href="https://www.youtube.com/live/5CEP4Ax7kzo">Let’s talk about holography!</a><span class="s"><span lang="en">Cup of Cosmology podcast, 2022</span><span lang="sv">Podden Cup of Cosmology, 2022 (på engelska)</span><span lang="fr">Podcast Cup of Cosmology, 2022 (en anglais)</span></span></li>
 <li><a href="https://www.hbl.fi/artikel/f7f5e495-47d8-4c3b-a5c0-e76a4852004d">Bubblor på kollisionskurs när det tidiga universum svalnade och expanderade</a><span class="s">Hufvudstadsbladet, 2022</span></li>
 </ul>
 </div></section>
@@ -186,41 +193,42 @@ nav a{flex:none;text-decoration:none;padding-block:10px}nav a:hover{color:#fff;t
 @media(max-width:700px){.time li{grid-template-columns:6.2em minmax(0,1fr)}.time li>:last-child{grid-column:2}}
 </style>
 <section id="cv"><div class="in">
-<h2><span lang="en">Curriculum vitae</span><span lang="sv">Meritförteckning</span></h2>
-<p class="meta" style="margin-top:10px"><span lang="en">An extract from my full CV, which is available on request.</span><span lang="sv">Ett utdrag ur min fullständiga meritförteckning, som fås på begäran.</span></p>
+<h2><span lang="en">Curriculum vitae</span><span lang="sv">Meritförteckning</span><span lang="fr">Curriculum vitæ</span></h2>
+<p class="meta" style="margin-top:10px"><span lang="en">An extract from my full CV, which is available on request.</span><span lang="sv">Ett utdrag ur min fullständiga meritförteckning, som fås på begäran.</span><span lang="fr">Extrait de mon CV complet, disponible sur demande.</span></p>
 <ul class="time">
-<li><span>2025</span><b><span lang="en">Docent in high-energy and gravitational physics</span><span lang="sv">Docent i högenergi- och gravitationsfysik</span></b><span><span lang="en">Åbo Akademi University</span><span lang="sv">Åbo Akademi</span></span></li>
-<li><span>2023–</span><b><span lang="en">University Lecturer in physics</span><span lang="sv">Universitetslektor i fysik</span></b><span><span lang="en">Åbo Akademi University. Also Visiting Researcher, Helsinki Institute of Physics</span><span lang="sv">Åbo Akademi. Även gästforskare vid Forskningsinstitutet för fysik (HIP)</span></span></li>
-<li><span>2020–2023</span><b><span lang="en">Academy of Finland Postdoctoral Researcher</span><span lang="sv">Forskardoktor, Finlands Akademi</span></b><span><span lang="en">University of Helsinki and Helsinki Institute of Physics</span><span lang="sv">Helsingfors universitet och HIP</span></span></li>
-<li><span>2017–2020</span><b><span lang="en">Postdoctoral Researcher</span><span lang="sv">Forskardoktor</span></b><span><span lang="en">University of Helsinki and Helsinki Institute of Physics</span><span lang="sv">Helsingfors universitet och HIP</span></span></li>
-<li><span>2017</span><b><span lang="en">PhD in physics</span><span lang="sv">Doktorsexamen i fysik (PhD)</span></b><span>University of Colorado Boulder</span></li>
-<li><span>2013</span><b><span lang="en">MSc in physics</span><span lang="sv">Masterexamen i fysik</span></b><span>University of Colorado Boulder</span></li>
-<li><span>2011</span><b><span lang="en">BSc in physics</span><span lang="sv">Kandidatexamen i fysik</span></b><span><span lang="en">Uppsala University</span><span lang="sv">Uppsala universitet</span></span></li>
+<li><span>2025</span><b><span lang="en">Docent in high-energy and gravitational physics</span><span lang="sv">Docent i högenergi- och gravitationsfysik</span><span lang="fr">Docent (titre universitaire finlandais) en physique des hautes énergies et de la gravitation</span></b><span><span lang="en">Åbo Akademi University</span><span lang="sv">Åbo Akademi</span><span lang="fr">Université Åbo Akademi</span></span></li>
+<li><span>2023–</span><b><span lang="en">University Lecturer in physics</span><span lang="sv">Universitetslektor i fysik</span><span lang="fr">Maître de conférences en physique</span></b><span><span lang="en">Åbo Akademi University. Also Visiting Researcher, Helsinki Institute of Physics</span><span lang="sv">Åbo Akademi. Även gästforskare vid Forskningsinstitutet för fysik (HIP)</span><span lang="fr">Université Åbo Akademi. Également chercheur invité à l’Institut de physique d’Helsinki (HIP)</span></span></li>
+<li><span>2020–2023</span><b><span lang="en">Academy of Finland Postdoctoral Researcher</span><span lang="sv">Forskardoktor, Finlands Akademi</span><span lang="fr">Chercheur postdoctoral de l’Académie de Finlande</span></b><span><span lang="en">University of Helsinki and Helsinki Institute of Physics</span><span lang="sv">Helsingfors universitet och HIP</span><span lang="fr">Université d’Helsinki et Institut de physique d’Helsinki</span></span></li>
+<li><span>2017–2020</span><b><span lang="en">Postdoctoral Researcher</span><span lang="sv">Forskardoktor</span><span lang="fr">Chercheur postdoctoral</span></b><span><span lang="en">University of Helsinki and Helsinki Institute of Physics</span><span lang="sv">Helsingfors universitet och HIP</span><span lang="fr">Université d’Helsinki et Institut de physique d’Helsinki</span></span></li>
+<li><span>2017</span><b><span lang="en">PhD in physics</span><span lang="sv">Doktorsexamen i fysik (PhD)</span><span lang="fr">Doctorat en physique (PhD)</span></b><span>University of Colorado Boulder</span></li>
+<li><span>2013</span><b><span lang="en">MSc in physics</span><span lang="sv">Masterexamen i fysik</span><span lang="fr">Master en physique</span></b><span>University of Colorado Boulder</span></li>
+<li><span>2011</span><b><span lang="en">BSc in physics</span><span lang="sv">Kandidatexamen i fysik</span><span lang="fr">Licence en physique</span></b><span><span lang="en">Uppsala University</span><span lang="sv">Uppsala universitet</span><span lang="fr">Université d’Uppsala</span></span></li>
 </ul>
 <div class="two">
-<div><h3><span lang="en">Funding</span><span lang="sv">Finansiering</span></h3><ul class="rows">
-<li><span><span lang="en">Academy of Finland, postdoctoral grant</span><span lang="sv">Finlands Akademi, forskardoktorsprojekt</span></span><span>2020–2023</span></li>
-<li><span><span lang="en">Waldemar von Frenckell Foundation</span><span lang="sv">Waldemar von Frenckells stiftelse</span></span><span>2020, 2023</span></li>
-<li><span><span lang="en">Ruth and Nils-Erik Stenbäck Foundation</span><span lang="sv">Ruth och Nils-Erik Stenbäcks stiftelse</span></span><span>2018, 2020</span></li>
+<div><h3><span lang="en">Funding</span><span lang="sv">Finansiering</span><span lang="fr">Financements</span></h3><ul class="rows">
+<li><span><span lang="en">Academy of Finland, postdoctoral grant</span><span lang="sv">Finlands Akademi, forskardoktorsprojekt</span><span lang="fr">Académie de Finlande, bourse postdoctorale</span></span><span>2020–2023</span></li>
+<li><span><span lang="en">Waldemar von Frenckell Foundation</span><span lang="sv">Waldemar von Frenckells stiftelse</span><span lang="fr">Fondation Waldemar von Frenckell</span></span><span>2020, 2023</span></li>
+<li><span><span lang="en">Ruth and Nils-Erik Stenbäck Foundation</span><span lang="sv">Ruth och Nils-Erik Stenbäcks stiftelse</span><span lang="fr">Fondation Ruth et Nils-Erik Stenbäck</span></span><span>2018, 2020</span></li>
 </ul></div>
-<div><h3><span lang="en">Academic service</span><span lang="sv">Akademiska uppdrag</span></h3><ul class="rows">
-<li><span><span lang="en">Head of the organising committee, Finland-Swedish Physics and Chemistry Days</span><span lang="sv">Ordförande för organisationskommittén, Finlandssvenska fysik- och kemidagarna</span></span><span>2026</span></li>
-<li><span><span lang="en">Physics panel, Finnish Publication Forum (JUFO)</span><span lang="sv">Fysikpanelen, Publikationsforum (JUFO)</span></span><span>2025–</span></li>
-<li><span><span lang="en">Secretary, and board member since 2025, Physical Society in Finland</span><span lang="sv">Sekreterare, och styrelsemedlem sedan 2025, Fysikersamfundet i Finland</span></span><span>2024–</span></li>
-<li><span><span lang="en">Organiser, Nordita workshop on holography, Stockholm</span><span lang="sv">Arrangör, Norditas workshop om holografi, Stockholm</span></span><span>2022</span></li>
+<div><h3><span lang="en">Academic service</span><span lang="sv">Akademiska uppdrag</span><span lang="fr">Responsabilités académiques</span></h3><ul class="rows">
+<li><span><span lang="en">Head of the organising committee, Finland-Swedish Physics and Chemistry Days</span><span lang="sv">Ordförande för organisationskommittén, Finlandssvenska fysik- och kemidagarna</span><span lang="fr">Président du comité d’organisation, Journées de physique et de chimie de la Finlande suédophone</span></span><span>2026</span></li>
+<li><span><span lang="en">Physics panel, Finnish Publication Forum (JUFO)</span><span lang="sv">Fysikpanelen, Publikationsforum (JUFO)</span><span lang="fr">Groupe d’experts en physique, Forum finlandais des publications (JUFO)</span></span><span>2025–</span></li>
+<li><span><span lang="en">Secretary, and board member since 2025, Physical Society in Finland</span><span lang="sv">Sekreterare, och styrelsemedlem sedan 2025, Fysikersamfundet i Finland</span><span lang="fr">Secrétaire, et membre du conseil depuis 2025, Société de physique en Finlande</span></span><span>2024–</span></li>
+<li><span><span lang="en">Organiser, Nordita workshop on holography, Stockholm</span><span lang="sv">Arrangör, Norditas workshop om holografi, Stockholm</span><span lang="fr">Organisateur, atelier Nordita sur l’holographie, Stockholm</span></span><span>2022</span></li>
 </ul></div>
 </div></div></section>
 
 <style>
 #contact .mail{display:inline-block;font-size:clamp(23px,4.6vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:18px;overflow-wrap:anywhere}
 #contact .f{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:clamp(28px,4vw,48px)}
-#contact h2{font-size:22px;letter-spacing:0;line-height:1.3;max-width:none}
+#contact h2+p{font-size:clamp(18px,1.9vw,22px);line-height:1.45;margin-top:18px}
 </style>
 <footer id="contact" class="blue"><section><div class="in">
-<h2><span lang="en">Questions about research, theses or talks are welcome.</span><span lang="sv">Hör gärna av dig om forskning, examensarbeten eller föredrag.</span></h2>
+<h2><span lang="en">Contact</span><span lang="sv">Kontakt</span><span lang="fr">Contact</span></h2>
+<p><span lang="en">Feel free to email me with questions about physics or my research.</span><span lang="sv">Mejla mig gärna om du har frågor om fysik eller min forskning.</span><span lang="fr">N’hésitez pas à m’écrire pour toute question sur la physique ou mes recherches.</span></p>
 <a class="mail" href="mailto:oscar.henriksson@abo.fi">oscar.henriksson@abo.fi</a>
 <div class="f">
-<p><span lang="en">Åbo Akademi University, Physics<br>Aurum D307, Henrikinkatu 2<br>20500 Turku, Finland</span><span lang="sv">Åbo Akademi, fysik<br>Aurum D307, Henriksgatan 2<br>20500 Åbo, Finland</span></p>
+<p><span lang="en">Åbo Akademi University, Physics<br>Aurum D307, Henrikinkatu 2<br>20500 Turku, Finland</span><span lang="sv">Åbo Akademi, fysik<br>Aurum D307, Henriksgatan 2<br>20500 Åbo, Finland</span><span lang="fr">Université Åbo Akademi, physique<br>Aurum D307, Henrikinkatu 2<br>20500 Turku, Finlande</span></p>
 <p class="links"><a href="https://inspirehep.net/authors/1327437">INSPIRE</a><a href="https://orcid.org/0000-0001-6957-7447">ORCID</a></p>
 </div></div></section></footer>
 
@@ -251,9 +259,17 @@ const $=i=>document.getElementById(i), T=p=>`<a href="https://arxiv.org/abs/${p[
 $('list').innerHTML=papers.slice(0,5).map(p=>`<li><span class="y">${p[0]}</span><span>${T(p)}<br><span class="meta">${p[2]}</span></span><span class="meta j">${p[4]||`arXiv:${p[3]}`}</span></li>`).join('');
 
 /* language */
-const setL=l=>{const h=document.documentElement;h.dataset.l=h.lang=l;for(const k of['en','sv'])$('b-'+k).setAttribute('aria-pressed',k==l)};
-for(const k of['en','sv'])$('b-'+k).onclick=()=>{setL(k);try{localStorage.setItem('lang',k)}catch{}};
-try{if(localStorage.getItem('lang')=='sv')setL('sv')}catch{}
+const setL=l=>{const h=document.documentElement;h.dataset.l=h.lang=l;for(const k of['en','sv','fr'])$('b-'+k).setAttribute('aria-pressed',k==l)};
+for(const k of['en','sv','fr'])$('b-'+k).onclick=()=>{setL(k);try{localStorage.setItem('lang',k)}catch{}};
+/* a link that opens the same section in another language */
+for(const a of document.querySelectorAll('[data-go]'))a.addEventListener('click',()=>$('b-'+a.dataset.go).click());
+try{const l=localStorage.getItem('lang');if(l=='sv'||l=='fr')setL(l)}catch{}
+
+/* menu on small screens: closes on a choice, a tap outside or Escape */
+const mb=$('menu'),nv=$('nav'),open=o=>{nv.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>open(!nv.classList.contains('open'));
+document.addEventListener('click',e=>{if(!mb.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&nv.classList.contains('open')){open(false);mb.focus()}});
 
 /* champagne glass */
 {const b=[[150,300,7],[172,262,10],[140,232,8],[164,196,13],[186,160,9],[138,150,15],[168,118,11],[150,82,8],[190,96,6],[124,192,5],[182,222,6],[158,334,5],[196,40,12],[140,28,18],[232,12,8]];
@@ -283,12 +299,13 @@ function draw(){
  const ph=Math.min(480,.43*S),pw=ph;pic.style.width=pw+'px';pic.style.transform=`translate(${B[0][0]*W-pw/2}px,${B[0][1]*H-ph/2}px) scale(${Math.min(1,Math.max(0,R(B[0])-14)/(ph/2))})`;
  lb.style.clipPath=live.length?`path("${live.map(b=>{const r=R(b),x=b[0]*W,y=b[1]*H;return`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`}).join('')}")`:'circle(0)'}
 function tick(n){const dt=Math.min(.05,(n-last)/1000);last=n;t+=(goal-t)*(1-Math.exp(-dt*.75));draw();raf=goal-t>.0008?requestAnimationFrame(tick):0}
-const run=()=>{if(still){t=goal;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-function reset(from){if(W>960){B=wide.map(b=>[...b]);goal=.325}else{const n=narrow();goal=Math.max(...n.map(b=>b[2]))/S;B=n.map(([x,y,r])=>[x/W,y/H,goal-r/S])}t=from*goal;run()}
+/* with reduced motion on, nothing moves by itself, but a click still animates */
+const run=by=>{if(still&&!by){t=goal;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+function reset(from,by){if(W>960){B=wide.map(b=>[...b]);goal=.325}else{const n=narrow();goal=Math.max(...n.map(b=>b[2]))/S;B=n.map(([x,y,r])=>[x/W,y/H,goal-r/S])}t=from*goal;run(by)}
 function size(){const r=hero.getBoundingClientRect(),was=W;W=r.width;H=r.height;S=Math.sqrt(W*H);const q=Math.min(2,devicePixelRatio||1);cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);if(!B||(W>960?!(was>960):was!==W))reset(.55);draw()}
-function add(x,y){if(inside(x*W,y*H))return false;B=B.filter(b=>b[2]<=t);B.push([x,y,t]);goal=Math.min(2,Math.max(goal,t)+.1);run();return true}
+function add(x,y){if(inside(x*W,y*H))return false;B=B.filter(b=>b[2]<=t);B.push([x,y,t]);goal=Math.min(2,Math.max(goal,t)+.1);run(true);return true}
 hero.addEventListener('click',e=>{const a=e.target.closest('[data-a]');
- if(a){if(a.dataset.a=='reset')reset(0);else for(let i=0;i<400&&!add(Math.random(),Math.random());i++);return}
+ if(a){if(a.dataset.a=='reset')reset(0,true);else for(let i=0;i<400&&!add(Math.random(),Math.random());i++);return}
  if(e.target.closest('a'))return;const r=hero.getBoundingClientRect();add((e.clientX-r.left)/W,(e.clientY-r.top)/H)});
 colours();
 const ro=new ResizeObserver(size);ro.observe(hero);
